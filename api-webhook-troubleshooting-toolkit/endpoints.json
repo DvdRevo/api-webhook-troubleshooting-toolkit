@@ -1,0 +1,39 @@
+[
+  {
+    "name": "GitHub REST API",
+    "type": "rest",
+    "url": "https://api.github.com",
+    "expected_status": 200
+  },
+  {
+    "name": "JSONPlaceholder - get post",
+    "type": "rest",
+    "url": "https://jsonplaceholder.typicode.com/posts/1",
+    "expected_status": 200
+  },
+  {
+    "name": "Countries GraphQL - Guatemala",
+    "type": "graphql",
+    "url": "https://countries.trevorblades.com/",
+    "query": "query ($code: ID!) { country(code: $code) { name capital currency } }",
+    "variables": { "code": "GT" }
+  },
+  {
+    "name": "Countries GraphQL - broken (demo)",
+    "type": "graphql",
+    "url": "https://countries.trevorblades.com/",
+    "query": "{ country(code: \"GT\") { name population } }"
+  },
+  {
+    "name": "httpbin - server error 500 (demo)",
+    "type": "rest",
+    "url": "https://httpbin.org/status/500",
+    "expected_status": 200
+  },
+  {
+    "name": "httpbin - slow response (demo)",
+    "type": "rest",
+    "url": "https://httpbin.org/delay/5",
+    "timeout": 3
+  }
+]
